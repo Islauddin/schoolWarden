@@ -21,9 +21,10 @@ port = 54323
 site_url = "http://localhost:5173"
 additional_redirect_urls = ["http://localhost:5173"]
 jwt_expiry = 3600
+enable_signup = false          # invite-only: the school office creates every account
 
 [auth.sms]
-enable_signup = false          # only the school office creates accounts
+enabled = true                 # phone (OTP) login on; CLI v3 key (was enable_signup, which switched the whole provider)
 enable_confirmations = true
 template = "Your school app code is {{ .Code }}"
 

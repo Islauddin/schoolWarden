@@ -39,6 +39,25 @@ Needs any Postgres 15+ you can drop and recreate schemas in (they are wiped).
 DATABASE_URL=postgresql://postgres:postgres@localhost:5432/postgres scripts/db_test_local.sh
 ```
 
+## Set up a hosted Supabase project (CLI v3)
+
+```bash
+npx supabase@latest login
+npx supabase@latest link --project-ref <project-ref>     # ref = the 20 letters in the dashboard URL
+npx supabase@latest db push --remote --dry-run           # check "Target:" names your project, not "local stack"
+npx supabase@latest db push --remote
+```
+
+CLI v3 targets the local stack by default even after `link`, so every command against the hosted project needs `--remote`.
+Load `supabase/seed.sql` (dev only, never production) by pasting it into the dashboard's SQL Editor, and add the
+demo phone numbers as test numbers in the dashboard's Phone provider settings.
+
+| Environment | Project ref |
+| --- | --- |
+| dev | `ssezrgsbtqklomcffdld` (SchoolWarden-Dev) |
+| test | not created yet |
+| prod | not created yet |
+
 ## Run against a local Supabase
 
 ```bash
