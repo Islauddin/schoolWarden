@@ -1,0 +1,47 @@
+# Supabase CLI config for local development (`supabase start`).
+# Hosted dev/test/prod projects are configured in the Supabase dashboard; CI links to them by project ref.
+project_id = "school-app"
+
+[api]
+port = 54321
+schemas = ["public", "storage"]
+
+[db]
+port = 54322
+major_version = 17
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]
+
+[studio]
+port = 54323
+
+[auth]
+site_url = "http://localhost:5173"
+additional_redirect_urls = ["http://localhost:5173"]
+jwt_expiry = 3600
+
+[auth.sms]
+enable_signup = false          # only the school office creates accounts
+enable_confirmations = true
+template = "Your school app code is {{ .Code }}"
+
+# Fixed OTPs for the seeded demo users (local only).
+[auth.sms.test_otp]
+919000000001 = "123456"
+919000000002 = "123456"
+919000000003 = "123456"
+919000000004 = "123456"
+919000000011 = "123456"
+919000000012 = "123456"
+
+# Local SMS needs a provider block enabled for phone login to work; test_otp numbers never send a real SMS.
+[auth.sms.twilio]
+enabled = true
+account_sid = "local-dev"
+message_service_sid = "local-dev"
+auth_token = "env(SUPABASE_AUTH_SMS_TWILIO_AUTH_TOKEN)"
+
+[storage]
+file_size_limit = "5MiB"
