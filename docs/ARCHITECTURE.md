@@ -103,7 +103,7 @@ Secrets live in GitHub Actions environments, never in the repo.
 
 ## Phases
 
-- **Phase 0, foundation:** ✅ repo, ✅ DB schema + RLS + tests, ✅ CI for DB; ⏳ API skeleton, web skeleton, deploy pipeline
+- **Phase 0, foundation:** ✅ repo, ✅ DB schema + RLS + tests, ✅ CI, ✅ API (register, leave, marks, alerts queue — see [apps/api/README.md](../apps/api/README.md)); ⏳ notification dispatcher, web skeleton, deploy pipeline
 - **Phase 1, core MVP:** school setup, students + parents (CSV import, consent), attendance + absent alerts, marks entry/publish/lock, parent dashboard, principal dashboard + performance
 - **Phase 2, daily ops:** fees + UPI + receipts, homework, notices, WhatsApp alerts
 - **Phase 3, smart school:** timetable, PTM, AI report-card remarks, marks read from copy photos, weekly digest, plain-language questions

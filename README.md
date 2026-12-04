@@ -10,14 +10,16 @@
 | --- | --- |
 | Database: schema, Row Level Security, business functions, seed data | ✅ Done, tested |
 | Design: brand + key screens (parent, teacher, principal, performance) | ✅ Done (see [docs](docs/ARCHITECTURE.md#design)) |
-| API (`apps/api`, async FastAPI) | ⏳ Next |
+| API (`apps/api`, async FastAPI): register, leave, marks, parent alerts queue | ✅ Done, tested ([apps/api](apps/api/README.md)) |
 | Web + mobile app (`apps/web`, React PWA + Capacitor) | ⏳ After the API |
-| CI | ✅ Database tests run on every push |
+| CI | ✅ Database + API tests run on every push |
 | CD (Supabase, Cloud Run, Cloudflare Pages) | ⏳ Before the first demo |
 
 ## Repo layout
 
 ```
+apps/
+  api/                # async FastAPI: business-rule writes, runs as the signed-in user (RLS applies)
 supabase/
   migrations/         # schema, RLS policies, business functions (applied in order)
   seed.sql            # demo school, staff, parents, students (local only)

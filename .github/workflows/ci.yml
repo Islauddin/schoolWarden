@@ -6,7 +6,7 @@ on:
 
 jobs:
   database:
-    name: Database migrations + access-control tests
+    name: Database + API tests
     runs-on: ubuntu-latest
     services:
       postgres:
@@ -28,3 +28,14 @@ jobs:
         env:
           DATABASE_URL: postgresql://postgres:postgres@localhost:5432/postgres
         run: scripts/db_test_local.sh
+      - uses: astral-sh/setup-uv@v6
+      - name: API lint
+        working-directory: apps/api
+        run: uv run ruff check . && uv run ruff format --check .
+      - name: API tests (against the database prepared above)
+        working-directory: apps/api
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/postgres
+        run: uv run pytest -q
+      - name: API image builds
+        run: docker build -t schoolwarden-api apps/api
