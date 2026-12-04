@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+/* SchoolWarden brand (design canvas: brand board) */
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+
+  --color-brand: #2b3a8c;
+  --color-brand-dark: #1c2766;
+  --color-brand-soft: #dde2f5;
+  --color-brand-muted: #c9d0ee;
+  --color-brand-line: #5a68b5;
+  --color-marigold: #f2a900;
+  --color-marigold-dark: #d99a00;
+  --color-ink: #0f1530;
+  --color-muted: #4a5275;
+  --color-paper: #f6f7fb;
+  --color-line: #e3e6f0;
+  --color-track: #eef0f7;
+  --color-blank: #b8bed3;
+
+  /* attendance states: P A L H and weekly off */
+  --color-p-bg: #e3f4ea;
+  --color-p-fg: #14663a;
+  --color-p-solid: #1e8a4c;
+  --color-a-bg: #fbe6e1;
+  --color-a-fg: #a3301a;
+  --color-a-solid: #d1432a;
+  --color-l-bg: #fdf1d8;
+  --color-l-fg: #7a5200;
+  --color-h-bg: #e4ecfb;
+  --color-h-fg: #234fa8;
+  --color-off-bg: #eef0f5;
+  --color-off-fg: #6b7290;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  @apply bg-paper text-ink font-sans antialiased;
+  margin: 0;
+}
+:lang(hi) {
+  line-height: 1.6;
+}
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+:focus-visible {
+  outline: 3px solid var(--color-marigold);
+  outline-offset: 2px;
+}
+.num {
+  font-variant-numeric: tabular-nums;
+}

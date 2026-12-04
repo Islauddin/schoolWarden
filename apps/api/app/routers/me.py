@@ -13,13 +13,14 @@ async def me(conn: Conn) -> dict:
         (
             await conn.execute(
                 text("""
-                select p.id, p.full_name, p.phone, p.school_id, s.name as school_name,
+                select p.id, p.full_name, p.phone, p.preferred_language, p.school_id, s.name as school_name,
+                       s.timezone, s.settings, public.local_today(s.id) as today,
                        coalesce(array_agg(r.role::text order by r.role) filter (where r.role is not null), '{}') as roles
                 from public.profiles p
                 join public.schools s on s.id = p.school_id
                 left join public.user_roles r on r.user_id = p.id
                 where p.id = auth.uid()
-                group by p.id, s.name
+                group by p.id, s.id
             """)
             )
         )

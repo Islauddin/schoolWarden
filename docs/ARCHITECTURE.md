@@ -43,7 +43,7 @@ flowchart TB
 
 | Layer | Choice |
 | --- | --- |
-| Frontend | React + TypeScript + Vite, Tailwind CSS + shadcn/ui, Recharts, react-i18next (English + Hindi) |
+| Frontend | React + TypeScript + Vite, Tailwind CSS (brand components in `apps/web/src/components`), react-i18next (English + Hindi). Charts are plain CSS bars for now; add Recharts / shadcn/ui only when a screen needs them |
 | Mobile | PWA + Capacitor (Android); iPhone uses the PWA |
 | API | FastAPI (async) + SQLAlchemy async, on Google Cloud Run |
 | Database / auth / files | Supabase: Postgres, phone OTP, private storage |
@@ -103,7 +103,7 @@ Secrets live in GitHub Actions environments, never in the repo.
 
 ## Phases
 
-- **Phase 0, foundation:** ✅ repo, ✅ DB schema + RLS + tests, ✅ CI, ✅ API (register, leave, marks, alerts queue — see [apps/api/README.md](../apps/api/README.md)); ⏳ notification dispatcher, web skeleton, deploy pipeline
+- **Phase 0, foundation:** ✅ repo, ✅ DB schema + RLS + tests, ✅ CI, ✅ API (register, leave, marks, alerts queue — see [apps/api/README.md](../apps/api/README.md)); ✅ web app for parent, teacher, class teacher, principal (see [apps/web/README.md](../apps/web/README.md)); ⏳ notification dispatcher, deploy pipeline, Android wrapper (Capacitor)
 - **Phase 1, core MVP:** school setup, students + parents (CSV import, consent), attendance + absent alerts, marks entry/publish/lock, parent dashboard, principal dashboard + performance
 - **Phase 2, daily ops:** fees + UPI + receipts, homework, notices, WhatsApp alerts
 - **Phase 3, smart school:** timetable, PTM, AI report-card remarks, marks read from copy photos, weekly digest, plain-language questions
